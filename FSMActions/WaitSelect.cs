@@ -1,7 +1,7 @@
 using HutongGames.PlayMaker;
 using UnityEngine;
 
-namespace Rebalance.FsmUtils;
+namespace Rebalance.FSMActions;
 // Based on Wait from AssemblyCSharp
 public class WaitSelect : FsmStateAction
 {
