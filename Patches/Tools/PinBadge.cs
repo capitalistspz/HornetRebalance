@@ -1,6 +1,5 @@
 using HarmonyLib;
-using JetBrains.Annotations;
-using Rebalance.MiscUtils;
+using Rebalance.HookUtils;
 
 namespace Rebalance.Patches.tools;
 
@@ -18,7 +17,6 @@ public static class PinBadge
     }
 
     [DoDamageEnemiesHook]
-    [UsedImplicitly]
     public static void IncreaseNeedleStrikeDamage(DamageEnemies damager)
     {
         var hero = HeroController.instance;

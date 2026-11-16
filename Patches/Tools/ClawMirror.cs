@@ -1,8 +1,6 @@
 using System;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
-using JetBrains.Annotations;
-using Rebalance.FSMActions;
 using Rebalance.FsmUtils;
 using Silksong.FsmUtil;
 using UnityEngine;
@@ -46,7 +44,6 @@ public static class ClawMirror
     }
     
     [FsmMutator("Hero_Hornet(Clone)", "Bind")]
-    [UsedImplicitly]
     public static void Upgrade(Fsm fsm)
     {
         var dazzleState = fsm.MustGetState("Dazzle?");

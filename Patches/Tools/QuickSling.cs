@@ -4,9 +4,8 @@ using GlobalSettings;
 using HarmonyLib;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
-using JetBrains.Annotations;
 using Rebalance.FsmUtils;
-using Rebalance.MiscUtils;
+using Rebalance.HookUtils;
 using Silksong.FsmUtil;
 using Silksong.FsmUtil.Actions;
 
@@ -57,7 +56,6 @@ public static class QuickSling
     }
 
     [DoDamageEnemiesHook]
-    [UsedImplicitly]
     public static void ReduceDamage(DamageEnemies damageEnemies)
     {
         var tool = damageEnemies.RepresentingTool;
@@ -73,7 +71,6 @@ public static class QuickSling
     }
 
     [FsmMutator("Hero_Hornet(Clone)", "Tool Attacks")]
-    [UsedImplicitly]
     public static void ShootFaster(Fsm fsm)
     {
         var takeControlState = fsm.MustGetState("Take Control");

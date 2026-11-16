@@ -14,7 +14,6 @@ public static class InjectorBand
     private const float BindTimeMultiplier = 0.5f;
     
     [FsmMutator("Hero_Hornet(Clone)", "Bind")]
-    [UsedImplicitly]
     public static void ChangeCooldown(Fsm fsm)
     {
         var quickBindState = fsm.MustGetState("Quick Bind?");

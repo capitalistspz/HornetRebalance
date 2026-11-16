@@ -2,10 +2,12 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
+using Rebalance.FsmUtils;
+using Rebalance.HookUtils;
 
 namespace Rebalance;
 
-[BepInAutoPlugin(id: "io.github.capitalistspz.rebalance")]
+[BepInAutoPlugin("io.github.capitalistspz.rebalance")]
 [BepInDependency("org.silksong-modding.fsmutil")]
 [BepInDependency("org.silksong-modding.assethelper")]
 public partial class RebalancePlugin : BaseUnityPlugin
@@ -18,6 +20,10 @@ public partial class RebalancePlugin : BaseUnityPlugin
         Logger = base.Logger;
         Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
         Assets.InitAll();
+        HookAttributeRegistry.Register<DoDamageEnemiesHookAttribute>(DoDamageEnemiesHookPatch.HandleAttribute);
+        HookAttributeRegistry.Register<FsmMutatorAttribute>(FsmMutatorPatch.HandleAttribute);
+        
+        HookAttributeRegistry.Apply();
     }
 
     private void Start()

@@ -3,7 +3,6 @@ using GlobalSettings;
 using HarmonyLib;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
-using JetBrains.Annotations;
 using Rebalance.FsmUtils;
 using Silksong.FsmUtil;
 using Object = UnityEngine.Object;
@@ -91,7 +90,6 @@ public static class PollipPouch
     }
 
     [FsmMutator("Blue Health(Clone)", "blue_health_display")]
-    [UsedImplicitly]
     public static void PlasmiumSynergy(Fsm fsm)
     {
         #region "State getting"

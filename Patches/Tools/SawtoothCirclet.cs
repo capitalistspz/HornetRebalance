@@ -1,7 +1,6 @@
 using GlobalSettings;
 using HarmonyLib;
 using HutongGames.PlayMaker;
-using JetBrains.Annotations;
 using Rebalance.FsmUtils;
 using Silksong.FsmUtil;
 
@@ -23,7 +22,6 @@ public static class SawtoothCirclet
 
     [FsmMutator("Tool_brolly_spike_dj(Clone)", "brolly_spike_cooldown_check")]
     [FsmMutator("Tool_brolly_spike(Clone)", "brolly_spike_cooldown_check")]
-    [UsedImplicitly]
     public static void ReduceSound(Fsm fsm)
     {
         var checkState = fsm.MustGetState("Check");

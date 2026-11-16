@@ -1,6 +1,5 @@
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
-using JetBrains.Annotations;
 using Rebalance.FSMActions;
 using Rebalance.FsmUtils;
 using Silksong.FsmUtil;
@@ -13,7 +12,6 @@ public static class ReserveBind
     private const string StartHealthVarName = "Rebalance - Starting Health";
 
     [FsmMutator("Hero_Hornet(Clone)", "Bind")]
-    [UsedImplicitly]
     public static void ReduceChargeTimeAndMakeRestorable(Fsm fsm)
     {
         var canBindState = fsm.MustGetState("Can Bind?");
