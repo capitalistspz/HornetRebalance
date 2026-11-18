@@ -43,7 +43,7 @@ public static class InjectorBand
         var quickCraftStartGroundQuick = fsm.AddState("Rebalance - QC Start (Quick)");
         quickCraftStartGroundQuick.AddAction(new ConvertBoolToString
         {
-            boolVariable = fsm.GetFsmBool("Quick Binding"),
+            boolVariable = fsm.GetFsmBool("On Ground"),
             stringVariable = clipVar,
             trueString = "Quick Craft Ground",
             falseString = "Quick Craft Air"
