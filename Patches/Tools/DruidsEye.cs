@@ -39,4 +39,34 @@ public static class DruidsEye
             return;
         HeroController.instance.DoMossToolHit();
     }
+
+    [HarmonyPatch(typeof(HeroController), nameof(HeroController.AddSilk), typeof(int), typeof(bool),
+        typeof(SilkSpool.SilkAddSource), typeof(bool))]
+    [HarmonyPostfix]
+    private static void MossPipsLimitFix(HeroController __instance)
+    {
+        var cameras = GameCameras.SilentInstance;
+        if (cameras == null)
+            return;
+        var spool = cameras.silkSpool;
+        if (spool == null)
+            return;
+        if (spool.mossChunks == null)
+            return;
+
+        var overflow = __instance.playerData.silk + spool.mossChunks.Count - __instance.playerData.CurrentSilkMax;
+        if (overflow <= 0) 
+            return;
+        
+        var tracker = 0;
+        if (Gameplay.MossCreep1Tool.IsEquipped)
+            tracker = __instance.mossCreep1Hits;
+        else if (Gameplay.MossCreep2Tool.IsEquipped)
+            tracker = __instance.mossCreep2Hits;
+        
+        var count = __instance.playerData.CurrentSilkMax - __instance.playerData.silk;
+        
+        spool.CancelMossChunk();
+        spool.SetMossState(tracker, count);
+    }
 }
