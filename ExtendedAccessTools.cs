@@ -56,7 +56,8 @@ public static class ExtendedAccessTools
 
     // Is probably slower than just using the mangled name of the local method,
     // but should be less fragile with code updates
-    public static MethodInfo? LocalMethod(Type type, string name, string localName, Type[]? parameters = null, Type[]? generics = null)
+    public static MethodInfo? LocalMethod(Type type, string name, string localName, Type[]? parameters = null,
+        Type[]? generics = null)
     {
         MethodInfo? methodInfo;
         if (parameters == null)
@@ -67,9 +68,7 @@ public static class ExtendedAccessTools
             {
                 methodInfo = methods.First(m => m.GetParameters().Length == 0);
                 if (methodInfo == null)
-                {
                     throw new AmbiguousMatchException($"Ambiguous match for {type}:{name}:{localName}");
-                }
             }
             else
             {
@@ -80,12 +79,10 @@ public static class ExtendedAccessTools
         {
             var privateMethods = type.GetMethods(BindingFlags.NonPublic);
             var methods = privateMethods.Where(m => m.Name.StartsWith($"<{name}>g__{localName}")).ToList();
-            methodInfo = methods.Find(
-                m => 
-                    m.GetParameters()
+            methodInfo = methods.Find(m =>
+                m.GetParameters()
                     .Select(p => p.ParameterType)
                     .SequenceEqual(parameters));
-
         }
 
         if (methodInfo == null)

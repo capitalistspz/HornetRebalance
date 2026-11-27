@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using BepInEx.Configuration;
 using GlobalSettings;
 using HarmonyLib;
 using HutongGames.PlayMaker;
@@ -7,17 +8,35 @@ using HutongGames.PlayMaker.Actions;
 using Rebalance.FSMActions;
 using Rebalance.FsmUtils;
 using Rebalance.HookUtils;
+using Rebalance.Lang;
 using Silksong.FsmUtil;
 using Silksong.FsmUtil.Actions;
 
 namespace Rebalance.Patches.tools;
 
 [HarmonyPatch]
+[Configurable(nameof(ConfigHandler))]
 public static class QuickSling
 {
-    private const float DamageMultiplier = 0.7f;
-    private const string QuickSlingEquippedVarName = "Rebalance - Quick Sling Equipped";
+    private static ConfigEntry<float> _useTimeMultiplier = null!;
+    private static ConfigEntry<bool> _consumeDupedTool = null!;
+    private static ConfigEntry<float> _dupedToolDamageMultiplier = null!;
 
+    public static void ConfigHandler(ConfigFile config)
+    {
+        _useTimeMultiplier = config.Bind("Quick Sling", "Use Time Multiplier", 0.5f,
+            "For tools that are not duplicated: Affects time it takes to activate the tool or take a shot");
+        _useTimeMultiplier.SettingChanged += (_, _) =>
+        {
+            DynamicLanguageHandler.UseCustomString("QUICK_SLING_DESC", _useTimeMultiplier.Value < 1);
+        };
+
+        _consumeDupedTool = config.Bind("Quick Sling", "Consumed Duplicate Tool", false);
+        
+        _dupedToolDamageMultiplier = config.Bind("Quick Sling", "Duplicated Tool Damage Multiplier", 0.7f,
+            "Affects damage dealt by duplicate tools");
+    }
+    
     private static readonly HashSet<string> DefaultUnaffectedToolNames =
     [
         "WebShot Forge", "WebShot Architect", "WebShot Weaver",
@@ -26,7 +45,7 @@ public static class QuickSling
 
     private static void DidUseAttackToolAlt(HeroController instance, ToolItemsData.Data data, bool isAutoThrow)
     {
-        if (isAutoThrow && Gameplay.QuickSlingTool.IsEquipped)
+        if (!_consumeDupedTool.Value && isAutoThrow && Gameplay.QuickSlingTool.IsEquipped)
             return;
         instance.DidUseAttackTool(data);
     }
@@ -68,61 +87,61 @@ public static class QuickSling
             return;
         if (DefaultUnaffectedToolNames.Contains(tool.name))
             return;
-        damageEnemies.tempDamageStack.AddMultiplier(DamageMultiplier);
+        damageEnemies.tempDamageStack.AddMultiplier(_dupedToolDamageMultiplier.Value);
     }
 
     [FsmMutator("Hero_Hornet(Clone)", "Tool Attacks")]
     public static void ShootFaster(Fsm fsm)
     {
-        var takeControlState = fsm.MustGetState("Take Control");
         var shootState = fsm.MustGetState("Shoot Loop");
         var webshotAFireState = fsm.MustGetState("WebShot A Fire");
         var cooldownState = fsm.MustGetState("Cooldown");
-
-        var quickSlingBool = fsm.AddBoolVariable(QuickSlingEquippedVarName);
-        takeControlState.InsertAction(0, new CheckIfToolEquipped
-        {
-            Tool = Gameplay.QuickSlingTool,
-            RequiredAmountLeft = 0,
-            storeValue = quickSlingBool
-        });
-
+        
         // Rosary Cannon
-        shootState.ReplaceFirstActionOfType<Wait>(new WaitSelect
+        shootState.ReplaceFirstActionOfType<Wait>(new FuncWait
         {
-            condition = quickSlingBool,
-            trueTime = 0.05f,
-            falseTime = 0.1f,
+            determiner = () =>
+            {
+                var time = 0.1f;
+                if (Gameplay.QuickSlingTool.IsEquipped)
+                    time *= _useTimeMultiplier.Value;
+                return time;
+            },
             finishEvent = FsmEvent.Finished,
             realTime = false
         });
 
         // Silkshot (Architect)
-        webshotAFireState.ReplaceFirstActionOfType<Wait>(new WaitSelect
+        webshotAFireState.ReplaceFirstActionOfType<Wait>(new FuncWait
         {
-            condition = quickSlingBool,
-            trueTime = 0.05f,
-            falseTime = 0.1f,
+            determiner = () =>
+            {
+                var time = 0.1f;
+                if (Gameplay.QuickSlingTool.IsEquipped)
+                    time *= _useTimeMultiplier.Value;
+                return time;
+            },
             finishEvent = FsmEvent.Finished,
             realTime = false
         });
 
         cooldownState.ReplaceFirstActionOfType<HeroControllerMethods>(
-            new DelegateAction<FsmStateAction>
+            new LambdaAction
             {
-                Method = _ =>
+                Method = () =>
                 {
                     var hero = HeroController.instance;
                     if (hero == null)
                         return;
                     var tool = hero.willThrowTool;
+                    var cooldown = 0.1f;
 
-                    if (Gameplay.QuickSlingTool.IsEquipped && tool != null && DefaultUnaffectedToolNames.Contains(tool.name))
-                        hero.SetToolCooldown(0.05f);
-                    else // The default
-                        hero.SetToolCooldown(0.1f);
+                    if (Gameplay.QuickSlingTool.IsEquipped && tool != null &&
+                        DefaultUnaffectedToolNames.Contains(tool.name))
+                        cooldown *= _useTimeMultiplier.Value;
+                    
+                    hero.SetToolCooldown(cooldown);
                 },
-                Arg = null
             });
     }
 }

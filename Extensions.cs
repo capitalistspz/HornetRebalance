@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,20 +8,15 @@ public static class Extensions
     public static GameObject? FindGameObjectByPath(this Scene scene, string goPath)
     {
         var sepIndex = goPath.IndexOf('/');
-        var rootName = (sepIndex == -1) ? goPath : goPath[..sepIndex];
+        var rootName = sepIndex == -1 ? goPath : goPath[..sepIndex];
         foreach (var obj in scene.GetRootGameObjects())
-        {
             if (obj.name == rootName)
             {
                 if (sepIndex == -1)
                     return obj;
-                else
-                {
-                    var ts = obj.transform.Find(goPath[(sepIndex + 1)..]);
-                    return ts == null ? null : ts.gameObject;
-                }
+                var ts = obj.transform.Find(goPath[(sepIndex + 1)..]);
+                return ts == null ? null : ts.gameObject;
             }
-        }
 
         return null;
     }
@@ -38,7 +32,7 @@ public static class Extensions
         public string GetHierarchyPath()
         {
             if (!gameObject)
-                return String.Empty;
+                return string.Empty;
             var transform = gameObject.transform;
             var path = gameObject.name;
             while (transform.parent)

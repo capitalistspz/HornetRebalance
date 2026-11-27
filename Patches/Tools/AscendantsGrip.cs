@@ -1,13 +1,21 @@
+using BepInEx.Configuration;
 using GlobalSettings;
 using HarmonyLib;
+using Rebalance.HookUtils;
 using UnityEngine;
 
 namespace Rebalance.Patches.tools;
 
 [HarmonyPatch]
+[Configurable(nameof(ConfigHandler))]
 public static class AscendantsGrip
 {
-    private const float AttackRangeMultiplier = 1.3f;
+    private static ConfigEntry<float> _attackRangeMult = null!;
+
+    public static void ConfigHandler(ConfigFile config)
+    {
+        _attackRangeMult = config.Bind("Ascendants Grip", "Attack Range Multiplier", 1.3f);
+    } 
 
     [HarmonyPatch(typeof(NailAttackBase), nameof(NailAttackBase.OnSlashStarting))]
     [HarmonyPostfix]
@@ -16,8 +24,8 @@ public static class AscendantsGrip
         if (__instance.hc.cState.wallClinging && Gameplay.WallClingTool.IsEquipped)
         {
             var existingScale = __instance.transform.localScale;
-            __instance.transform.localScale = new Vector3(existingScale.x * AttackRangeMultiplier,
-                existingScale.y * AttackRangeMultiplier, existingScale.z);
+            __instance.transform.localScale = new Vector3(existingScale.x * _attackRangeMult.Value,
+                existingScale.y * _attackRangeMult.Value, existingScale.z);
         }
     }
 }

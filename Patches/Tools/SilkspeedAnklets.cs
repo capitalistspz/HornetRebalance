@@ -1,17 +1,31 @@
+using BepInEx.Configuration;
 using HarmonyLib;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
+using Rebalance.HookUtils;
+using Rebalance.Lang;
 using Silksong.FsmUtil;
 
 namespace Rebalance.Patches.tools;
 
 [HarmonyPatch]
+[Configurable(nameof(ConfigHandler))]
 public static class SilkspeedAnklets
 {
+    private static ConfigEntry<bool> _removeSilkCost = null!;
+
+    public static void ConfigHandler(ConfigFile config)
+    {
+        _removeSilkCost = config.Bind("Silkspeed Anklets", "Remove Silk Cost", true, "Change requires reload");
+        _removeSilkCost.SettingChanged += (_, _) => DynamicLanguageHandler.UseCustomString("SPRINTMASTER_DESC", _removeSilkCost.Value);
+    }
+    
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void RemoveSilkCost(HeroController __instance)
     {
+        if (!_removeSilkCost.Value)
+            return;
         var silkUsageFsm = __instance.gameObject.LocateMyFSM("Sprint Silk Usage");
 
         if (silkUsageFsm == null)

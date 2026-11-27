@@ -23,9 +23,10 @@ public static class DoDamageEnemiesHookPatch
             RebalancePlugin.Logger.LogError($"Damage enemies hook '{methodName}' has invalid signature");
             return;
         }
+
         Hooks.Add((Action<DamageEnemies>)Delegate.CreateDelegate(typeof(Action<DamageEnemies>), method));
     }
-    
+
     private static void RunPostStackMutators(DamageEnemies damageEnemies)
     {
         Hooks.ForEach(hook => hook(damageEnemies));

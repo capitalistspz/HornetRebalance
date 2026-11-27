@@ -53,8 +53,10 @@
 
     <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
         <ItemGroup>
-            <Binaries Include="$(TargetPath)" LocalDir="/" PackDir="/"/>
-            <Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/"/>
+            <OutputModFiles Include="$(TargetPath)" LocalDir="/" PackDir="/"/>
+            <OutputModFiles Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/"/>
+            <OutputModFiles Include="dist/dynamic_languages/**" LocalDir="/dynamic_languages" PackDir="/BepInEx/plugins/dynamic_languages/"/>
+            <OutputModFiles Include="dist/languages/**" LocalDir="/languages" PackDir="/BepInEx/plugins/languages/"/>
         </ItemGroup>
         <PropertyGroup>
             <ThunderstoreDir>$(ProjectDir)/thunderstore</ThunderstoreDir>
@@ -62,8 +64,8 @@
 
         <!-- Local install -->
         <Copy
-                SourceFiles="@(Binaries)"
-                DestinationFolder="$(SilksongPluginsFolder)/capitalistspz-$(AssemblyTitle)/%(Binaries.LocalDir)"
+                SourceFiles="@(OutputModFiles)"
+                DestinationFolder="$(SilksongPluginsFolder)/capitalistspz-$(AssemblyTitle)/%(OutputModFiles.LocalDir)"
                 Condition="'$(SilksongPluginsFolder)' != '' And Exists('$(SilksongPluginsFolder)')"
         />
 
@@ -71,8 +73,8 @@
         <RemoveDir Directories="$(ThunderstoreDir)/temp;$(ThunderstoreDir)/dist"/>
         <MakeDir Directories="$(ThunderstoreDir)/temp"/>
         <Copy
-                SourceFiles="@(Binaries)"
-                DestinationFolder="$(ThunderstoreDir)/temp/%(Binaries.PackDir)"
+                SourceFiles="@(OutputModFiles)"
+                DestinationFolder="$(ThunderstoreDir)/temp/%(OutputModFiles.PackDir)"
         />
         <Exec Command="dotnet tool restore"/>
         <Exec

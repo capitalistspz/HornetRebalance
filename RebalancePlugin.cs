@@ -1,5 +1,9 @@
+using System;
+using System.IO;
+using System.Linq;
 using System.Reflection;
 using BepInEx;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using Rebalance.FsmUtils;
@@ -10,19 +14,43 @@ namespace Rebalance;
 [BepInAutoPlugin("io.github.capitalistspz.rebalance")]
 [BepInDependency("org.silksong-modding.fsmutil")]
 [BepInDependency("org.silksong-modding.assethelper")]
+[BepInDependency("org.silksong-modding.modmenu")]
 public partial class RebalancePlugin : BaseUnityPlugin
 {
     internal new static ManualLogSource Logger = null!;
+    internal static string Directory;
     private Harmony? _harmony;
-
+    
     private void Awake()
     {
+        Directory = Path.GetDirectoryName(Info.Location)!;
         Logger = base.Logger;
         Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
         Assets.InitAll();
-        HookAttributeRegistry.Register<DoDamageEnemiesHookAttribute>(DoDamageEnemiesHookPatch.HandleAttribute);
-        HookAttributeRegistry.Register<FsmMutatorAttribute>(FsmMutatorPatch.HandleAttribute);
-        
+        HookAttributeRegistry.RegisterMethodAttribute<DoDamageEnemiesHookAttribute>(DoDamageEnemiesHookPatch
+            .HandleAttribute);
+        HookAttributeRegistry.RegisterMethodAttribute<FsmMutatorAttribute>(FsmMutatorPatch.HandleAttribute);
+        HookAttributeRegistry.RegisterTypeAttribute<ConfigurableAttribute>((type, attr) =>
+        {
+            
+            var methodName = (attr as ConfigurableAttribute)!.HandlerMethodName;
+            var handler = type.GetMethod(methodName);
+            if (handler == null || !handler.IsStatic || handler.GetParameters().FirstOrDefault()?.ParameterType != typeof(ConfigFile))
+            {
+                Logger.LogError($"Couldn't find config handler for {type.FullName}. " +
+                                $"Expected signature is 'public static void {methodName}(ConfigFile)'");
+                return;
+            }
+            try
+            {
+                handler.Invoke(null, [Config]);
+            }
+            catch (Exception e)
+            {
+                Logger.LogError($"Failed to handle configuration for {type.FullName}: {e.Message}: {e.StackTrace}");
+            }
+        });
+
         HookAttributeRegistry.Apply();
     }
 

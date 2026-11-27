@@ -1,94 +1,129 @@
 using System;
+using BepInEx.Configuration;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
 using Rebalance.FsmUtils;
+using Rebalance.HookUtils;
 using Silksong.FsmUtil;
 using UnityEngine;
 
 namespace Rebalance.Patches.tools;
 
+// TODO: Needs testing
+[Configurable(nameof(ConfigHandler))]
 public static class ClawMirror
 {
-    private const float ClawMirrorDamageScale = 50.0f / 37.0f;
-    private const float ClawMirrorsDamageScale = 59.0f / 51.0f;
-    private const string QuickCraftingVarName = "Rebalance - Quick Crafting";
-    private const string DazzleBindObjectVarName = "Rebalance - Dazzle Bind Object";
-    private const string BindEndNowEventName = "Rebalance - BIND END NOW";
+    private static ConfigEntry<bool> _clawMirrorsDoOnCraftBind = null!;
+    private static ConfigEntry<bool> _clawMirrorDoOnCraftBind = null!;
+    private static ConfigEntry<float> _clawMirrorsDamageScale = null!;
+    private static ConfigEntry<float> _clawMirrorDamageScale = null!;
 
-    [RequireComponent(typeof(DamageEnemies))]
-    private class DamageAdjuster : MonoBehaviour
+    public static void ConfigHandler(ConfigFile config)
     {
-        private DamageEnemies _damageEnemies;
-        private static ToolItem _dazzleBindTool;
-        private static ToolItem _dazzleBindUpgradedTool;
-        public void Awake()
-        {
-            _damageEnemies = GetComponent<DamageEnemies>();
-            if (_dazzleBindTool == null)
-                _dazzleBindTool = ToolItemManager.GetToolByName("Dazzle Bind");
-            if (_dazzleBindUpgradedTool == null)
-                _dazzleBindUpgradedTool = ToolItemManager.GetToolByName("Dazzle Bind Upgraded");
-            
-            if (_damageEnemies.RepresentingTool == _dazzleBindTool)
-            {
-                _damageEnemies.damageDealt = (int)Math.Round(_damageEnemies.damageDealt * ClawMirrorDamageScale);
-                var collider = gameObject.GetComponentInParent<CircleCollider2D>();
-                collider.radius *= 1.23f;
-            }
-            else if (_damageEnemies.RepresentingTool == _dazzleBindUpgradedTool)
-            {
-                _damageEnemies.damageDealt = (int)Math.Round(_damageEnemies.damageDealt * ClawMirrorsDamageScale);
-            }
-            RebalancePlugin.Logger.LogInfo($"Adjusted claw mirror damager {_damageEnemies.damageDealt}");
-        }
+        _clawMirrorDamageScale = 
+            config.Bind("Claw Mirror", 
+            "Damage Multiplier", 
+            50.0f / 37.0f, 
+            "Damage multiplier added to vanilla damage"
+            );
+
+        _clawMirrorDoOnCraftBind = config.Bind(
+            "Claw Mirror",
+                "Trigger on Craft Bind",
+                true,
+            "Trigger by Architect's quick craft ability. " +
+            "Change requires reload"
+            );
+
+        
+        _clawMirrorsDamageScale = config.Bind(
+            "Claw Mirrors", 
+            "Damage Multiplier", 
+            59.0f / 51.0f,
+            "Damage multiplier added to vanilla damage"
+            );
+        
+        _clawMirrorsDoOnCraftBind = config.Bind(
+            "Claw Mirrors",
+            "Trigger on Craft Bind",
+            true,
+            "Trigger by Architect's quick craft ability. " +
+            "Change requires reload"
+        );
     }
     
     [FsmMutator("Hero_Hornet(Clone)", "Bind")]
-    public static void Upgrade(Fsm fsm)
+    public static void SupportCraftBind(Fsm fsm)
     {
+        // Original
+        // Quick Craft Burst -> End Bind
+        // Modified
+        // Quick Craft Burst -> Quick Craft Dazzle? -> End Bind
+        
         var dazzleState = fsm.MustGetState("Dazzle?");
-        var quickCraftCheckState = fsm.MustGetState("Quick Craft?");
-        var quickCraftStartState = fsm.MustGetState("Quick Craft Start");
+
+        GameObject dazzleFlash = null!;
+        GameObject dazzleFlashUpgraded = null!;
+        foreach (var action in dazzleState.Actions)
+        {
+            if (action is not SetGameObject sgo) continue;
+            switch (sgo.gameObject.Name)
+            {
+                case "Dazzle Flash":
+                    dazzleFlash = sgo.gameObject.Value;
+                    break;
+                case "Dazzle Flash Upgraded":
+                    dazzleFlashUpgraded = sgo.gameObject.Value;
+                    break;
+            }
+        }
+
+        if (dazzleFlash == null || dazzleFlashUpgraded == null)
+            throw new InvalidOperationException("Couldn't find dazzle flash objects");
+        
         var quickCraftBurstState = fsm.MustGetState("Quick Craft Burst");
         var endBindState = fsm.MustGetState("End Bind");
         
-        
-        #region "Increase Damage and Radius"
-        var dazzleBindObjectVar = fsm.AddGameObjectVariable(DazzleBindObjectVarName);
-        dazzleState.GetFirstActionOfType<SpawnObjectFromGlobalPool>()!.storeObject = dazzleBindObjectVar;
-        dazzleState.AddMethod(action =>
-        {
-            var objectVar = action.fsm.GetGameObjectVariable(DazzleBindObjectVarName);
-            var damager = objectVar.Value.GetComponentInChildren<DamageEnemies>();
-            damager.gameObject.AddComponentIfNotPresent<DamageAdjuster>();
-        });;
-        #endregion
-        
-        #region "Support Craft Bind"
-        var quickCraftingVar = fsm.AddBoolVariable(QuickCraftingVarName);
-        quickCraftCheckState.InsertAction(0, new SetBoolValue
-        {
-            boolValue = false,
-            boolVariable = quickCraftingVar
-        });
-        
-        quickCraftStartState.InsertAction(0, new SetBoolValue
-        {
-            boolValue = true,
-            boolVariable = quickCraftingVar
-        });
+        var quickCraftDazzleState = fsm.AddState("Rebalance - Quick Craft Dazzle?");
+        quickCraftDazzleState.AddTransition(FsmEvent.Finished.Name, endBindState.name);
+        quickCraftBurstState.ChangeTransition(FsmEvent.Finished.Name, quickCraftDazzleState.Name);
 
-        quickCraftBurstState.RemoveTransition(FsmEvent.Finished.Name);
-        quickCraftBurstState.AddTransition(FsmEvent.Finished.Name, dazzleState.Name);
-        
-
-        var bindEndNowEvent = dazzleState.AddTransition(BindEndNowEventName, endBindState.name);
-        dazzleState.AddAction(new BoolTest
+        var spawnObject = fsm.AddGameObjectVariable("Rebalance - Quick Craft Dazzle Flash");
+        quickCraftDazzleState.AddMethod(() =>
         {
-            boolVariable = quickCraftingVar,
-            isTrue = bindEndNowEvent
+            if (_clawMirrorDoOnCraftBind.Value && 
+                ToolItemManager.GetToolByName("Dazzle Bind").IsEquipped) 
+                spawnObject.Value = dazzleFlash;
+            else if (_clawMirrorsDoOnCraftBind.Value &&
+                     ToolItemManager.GetToolByName("Dazzle Bind Upgraded").IsEquipped)
+                spawnObject.Value = dazzleFlashUpgraded;
+            else
+                spawnObject.Value = null;
         });
-        #endregion
-        
+        quickCraftDazzleState.AddAction(new SpawnObjectFromGlobalPool
+        {
+            gameObject = spawnObject,
+            spawnPoint = fsm.Owner.gameObject
+        });
+    }
+
+    [DoDamageEnemiesHook]
+    public static void DamageAdjuster(DamageEnemies damager)
+    {
+        if (damager.RepresentingTool == null)
+            return;
+        switch (damager.RepresentingTool.name)
+        {
+            case "Dazzle Bind":
+            {
+                damager.tempDamageStack.AddMultiplier(_clawMirrorDamageScale.Value);
+                var collider = damager.GetComponentInParent<CircleCollider2D>();
+                collider.radius *= 1.23f;
+                break;
+            }
+            case "Dazzle Bind Upgraded":
+                damager.tempDamageStack.AddMultiplier(_clawMirrorsDamageScale.Value);
+                break;
+        }
     }
 }

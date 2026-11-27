@@ -12,7 +12,7 @@ public class Tk2dPlayAnimationWithEventsAtRate : Tk2dPlayAnimationWithEvents
         base.Reset();
         playRate = null;
     }
-    
+
     public override void OnEnter()
     {
         hasExpectedClip = false;
@@ -29,32 +29,32 @@ public class Tk2dPlayAnimationWithEventsAtRate : Tk2dPlayAnimationWithEvents
         }
 
         var actualPlayRate = NamedVariable.IsNullOrNone(playRate) ? 1.0f : playRate!.Value;
-        
+
         var component = _sprite.GetComponent<IHeroAnimationController>();
         expectedClip = component != null ? component.GetClip(clipName.Value) : _sprite.GetClipByName(clipName.Value);
-        
+
         _sprite.Play(expectedClip, 0.0f, expectedClip.fps * actualPlayRate);
         hasExpectedClip = expectedClip != null;
-        
+
         var hasEvent = false;
         if (animationTriggerEvent != null)
         {
             _sprite.AnimationEventTriggered = AnimationEventDelegate;
             hasEvent = true;
         }
+
         if (animationCompleteEvent != null)
         {
             _sprite.AnimationCompleted = AnimationCompleteDelegate;
             hasEvent = true;
         }
+
         if (!hasExpectedClip && hasEvent)
         {
             Fsm.Event(animationTriggerEvent);
             Fsm.Event(animationCompleteEvent);
         }
-        if (!hasEvent || !hasExpectedClip)
-        {
-            Finish();
-        }
+
+        if (!hasEvent || !hasExpectedClip) Finish();
     }
 }

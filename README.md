@@ -3,9 +3,9 @@
 A Hollow Knight: Silksong mod to rebalance Hornet as suggested
 in [Holland](https://www.youtube.com/channel/UCnVGHE75UsCcjCN2DlIOJLg)'s videos.
 
-Also check out [NordicMods' Rebalanced Crests](https://thunderstore.io/c/hollow-knight-silksong/p/NordicMods/RebalancedCrests/) for crest rebalancing.
-
-
+Also check
+out [NordicMods' Rebalanced Crests](https://thunderstore.io/c/hollow-knight-silksong/p/NordicMods/RebalancedCrests/) for
+crest rebalancing.
 
 Contributions and forks are welcome as long as they comply with the [license](./LICENSE).
 
@@ -203,8 +203,8 @@ dotnet build
 - Enemy sing duration drops by one second each time the enemy is hit
 
 Disabled because it causes NPCs to sing forever until Hornet moves away.
-This is a serious problem with the Bell Beast as it doesn't stop singing when 
-trying to fast travel, making Hornet is unable to move or close the menu, softlocking the game. 
+This is a serious problem with the Bell Beast as it doesn't stop singing when
+trying to fast travel, making Hornet is unable to move or close the menu, softlocking the game.
 
 ### Long Claw
 

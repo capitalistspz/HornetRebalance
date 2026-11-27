@@ -2,18 +2,13 @@ using HutongGames.PlayMaker;
 using UnityEngine;
 
 namespace Rebalance.FSMActions;
+
 // Based on Wait from AssemblyCSharp
 public class WaitSelect : FsmStateAction
 {
-    [RequiredField] 
-    public FsmBool condition;
-    
-    [RequiredField]
-    [HutongGames.PlayMaker.Tooltip("Time to wait in seconds if condition was true.")]
-    public FsmFloat trueTime;
-    
-    [RequiredField]
-    [HutongGames.PlayMaker.Tooltip("Time to wait in seconds if condition was true.")]
+    [RequiredField] public FsmBool condition;
+
+    [RequiredField] [HutongGames.PlayMaker.Tooltip("Time to wait in seconds if condition was true.")]
     public FsmFloat falseTime;
 
     [HutongGames.PlayMaker.Tooltip("Event to send after the specified time.")]
@@ -24,10 +19,13 @@ public class WaitSelect : FsmStateAction
 
     private float startTime;
 
+    private float targetTime;
+
     private float timer;
 
-    private float targetTime;
-    
+    [RequiredField] [HutongGames.PlayMaker.Tooltip("Time to wait in seconds if condition was true.")]
+    public FsmFloat trueTime;
+
     public override void Reset()
     {
         trueTime = 1f;
@@ -55,20 +53,13 @@ public class WaitSelect : FsmStateAction
     public override void OnUpdate()
     {
         if (realTime)
-        {
             timer = FsmTime.RealtimeSinceStartup - startTime;
-        }
         else
-        {
             timer += Time.deltaTime;
-        }
         if (timer >= targetTime)
         {
             Finish();
-            if (finishEvent != null)
-            {
-                Fsm.Event(finishEvent);
-            }
+            if (finishEvent != null) Fsm.Event(finishEvent);
         }
     }
 }

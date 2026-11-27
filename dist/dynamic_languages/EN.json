@@ -1,0 +1,15 @@
+{
+  "MOSSCREEP_TOOL_1_DESC": "Amulet of protection formed from Mossberries. When the bearer takes damage or vanquishes an opponent, the amulet weeps a green elixir that will form into Silk.",
+  "MOSSCREEP_TOOL_2_DESC": "Powerful amulet of protection formed from many Mossberries. As the bearer takes damage or vanquishes an opponent, the amulet weeps a green elixir that will form into Silk.",
+  "DEAD_MANS_PURSE_DESC": "Discarded purse of a fallen pilgrim. Allows the bearer to retain all rosaries upon defeat.",
+  "ROSARY_MAGNET_DESC": "Holy stone inscribed with a prayer for rosaries. Any loose beads or shards will be pulled toward the wearer.",
+  "BELL_BIND_DESC": "Holy bell inscribed with a hymn of protection. Shields the bearer as they bind their wounds or restores some silk interruption.",
+  "FRACTURED_MASK_DESC": "Old bug's skull carved for protection. Shields against critical damage but shatters on impact. If shattered, the mask will be repaired after binding or while resting at a bench.",
+  "RESERVE_BIND_DESC": "Ornate artefact of the Citadel, able to hold a Bind’s worth of Silk. Used when healing is needed and one’s natural resources run low. The Reserve Bind will be restored after binding or when resting at a bench.",
+  "REVENGE_CRYSTAL_DESC": "Reflective stone with mnemonic properties. When taking damage, or after performing a needle strike, a memory of the bearer is formed of crystal. The memory will shatter into sharp spines if an enemy comes into contact.",
+  "QUICK_SLING_DESC": "Taut-drawing mechanism built from reed and bone, intended for mounting on the limb of a bug. Decreases tool activation time and, depending on the tool, doubles the number thrown.",
+  "FLEA_CHARM_DESC": "Icon of the mythical mother flea, passed down from caravans of old. A symbol of protection and kinship. Decreases the cost of Silk Skills.",
+  "SHELL_SATCHEL_DESC": "Quick access container formed from an old shell. Decreases the quantity of tools consumed.",
+  "PINSTRESS_DESC": "Emblem of the Order of the Pinstress, the old blademasters of Pharloom. Reduces charge time and increases attack damage of Needle Strike.",
+  "SPRINTMASTER_DESC": "Experimental anklets of Weaver make. Increases sprinting speed."
+}

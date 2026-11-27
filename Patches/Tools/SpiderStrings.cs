@@ -87,7 +87,8 @@ public static class SpiderStrings
         var withRadiusFn = AccessTools.Method(typeof(HeroPerformanceRegion),
             nameof(HeroPerformanceRegion.GetAffectedStateWithRadius));
 
-        var withRadiusFnReplacement = AccessTools.Method(typeof(SpiderStrings), nameof(GetAffectedStateWithRadiusIgnorePerforming));
+        var withRadiusFnReplacement =
+ AccessTools.Method(typeof(SpiderStrings), nameof(GetAffectedStateWithRadiusIgnorePerforming));
         
         var match = new CodeMatcher(instructions)
             .MatchStartForward(new CodeMatch(OpCodes.Call, withoutRadiusFn))

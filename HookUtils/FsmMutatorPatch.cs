@@ -11,10 +11,10 @@ namespace Rebalance.HookUtils;
 [HarmonyPatch]
 public static class FsmMutatorPatch
 {
-    private const string MutationTagVarName = "Rebalance - Mutated"; 
+    private const string MutationTagVarName = "Rebalance - Mutated";
 
     private static readonly Dictionary<(string, string), List<Action<Fsm>>> Mutators = [];
-    
+
     public static void HandleAttribute(MethodInfo method, Attribute attribute)
     {
         var methodParams = method.GetParameters();
@@ -30,15 +30,11 @@ public static class FsmMutatorPatch
         var attr = (FsmMutatorAttribute)attribute;
         var mutator = (Action<Fsm>)Delegate.CreateDelegate(typeof(Action<Fsm>), method);
         if (Mutators.TryGetValue((attr.ObjectName, attr.FsmName), out var list))
-        {
-            list.Add(mutator);   
-        }
+            list.Add(mutator);
         else
-        {
             Mutators.Add((attr.ObjectName, attr.FsmName), [mutator]);
-        }
     }
-    
+
     [HarmonyPatch(typeof(PlayMakerFSM), nameof(PlayMakerFSM.OnEnable))]
     [HarmonyPostfix]
     public static void OnFsmStart(PlayMakerFSM __instance)
@@ -47,7 +43,7 @@ public static class FsmMutatorPatch
         if (__instance.fsm.FindBoolVariable(MutationTagVarName) != null)
             return;
 
-        if (!Mutators.TryGetValue((__instance.gameObject.name, __instance.FsmName), out var mutators)) 
+        if (!Mutators.TryGetValue((__instance.gameObject.name, __instance.FsmName), out var mutators))
             return;
         foreach (var mutator in mutators)
         {
@@ -64,8 +60,7 @@ public static class FsmMutatorPatch
                 RebalancePlugin.Logger.LogError($"Failed to apply mutator '{mutator}' to {fsmName}: {e.Message}");
             }
         }
+
         __instance.fsm.AddBoolVariable(MutationTagVarName);
     }
-
-    
 }

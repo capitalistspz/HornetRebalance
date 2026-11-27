@@ -1,17 +1,33 @@
+using BepInEx.Configuration;
 using HarmonyLib;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
+using Rebalance.HookUtils;
 using Silksong.FsmUtil;
 
 namespace Rebalance.Patches;
 
 [HarmonyPatch]
+[Configurable(nameof(ConfigHandler))]
 public static class ClawlineSilk
 {
+    private static ConfigEntry<bool> _removeSilkCost = null!;
+
+    public static void ConfigHandler(ConfigFile config)
+    {
+        _removeSilkCost = config.Bind(
+            "Clawline",
+            "Remove Silk Cost",
+            true,
+            "Change requires reload");
+    }
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void RemoveSilkCostAndCheck(HeroController __instance)
     {
+        if (!_removeSilkCost.Value)
+            return;
+        
         var fsm = __instance.harpoonDashFSM;
         if (fsm == null)
         {
