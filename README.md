@@ -7,8 +7,6 @@ Also check
 out [NordicMods' Rebalanced Crests](https://thunderstore.io/c/hollow-knight-silksong/p/NordicMods/RebalancedCrests/) for
 crest rebalancing.
 
-Contributions and forks are welcome as long as they comply with the [license](./LICENSE).
-
 ## Install
 
 ### Simple way
@@ -41,6 +39,30 @@ Contributions and forks are welcome as long as they comply with the [license](./
 ```bash
 dotnet build
 ```
+
+## Contribution
+
+Contributions and forks are welcome as long as they comply with the [license](./LICENSE).
+
+### Translation
+
+Help with translations is especially desirable (I only know English).
+Translation files can be found [in this directory](./dist/dynamic_languages).
+
+To add translations for your language, create a `<language code>.json`.
+
+| Language            | Language Code |
+|---------------------|---------------|
+| French              | FR            |
+| German              | DE            |
+| Simplified Chinese  | ZH            |
+| Traditional Chinese | ZH_TW         |
+| Spanish             | ES            |
+| Korean              | KO            |
+| Japanese            | JA            |
+| Italian             | IT            |
+| Portuguese          | PT            |
+| Russian             | RU            |
 
 ## Ability Changes
 
