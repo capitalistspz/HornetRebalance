@@ -37,8 +37,7 @@ public static class DruidsEye
         _druidsEyesGetOnKill = config.Bind(
             "Druids Eyes",
             "Trigger on Kill",
-            true, 
-            "DRUIDS_EYES_TRIGGER_ON_KILL"
+            true
         );
         _druidsEyesGetOnKill.SettingChanged += (_, _) =>
             DynamicLanguageHandler.UseCustomString("MOSSCREEP_TOOL_2_DESC", _druidsEyesGetOnKill.Value);
