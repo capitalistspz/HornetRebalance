@@ -15,6 +15,7 @@ namespace Rebalance;
 [BepInDependency("org.silksong-modding.fsmutil")]
 [BepInDependency("org.silksong-modding.assethelper")]
 [BepInDependency("org.silksong-modding.modmenu")]
+[BepInDependency("com.thenordicone.rebalancedcrests", BepInDependency.DependencyFlags.SoftDependency)]
 public partial class RebalancePlugin : BaseUnityPlugin
 {
     internal new static ManualLogSource Logger = null!;
