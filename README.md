@@ -36,15 +36,15 @@ crest rebalancing.
 
 ## Contribution
 
-Contributions and forks are welcome as long as they comply with the [license](./LICENSE).
+Contributions and forks are welcome as long as they comply with the [license](https://github.com/capitalistspz/HornetRebalance/blob/master/LICENSE).
 
 ### Bug Reports
-Bugs can be reported [here](https://github.com/capitalistspz/HornetRebalance/issues).
+Bugs can be reported [on the issues page](https://github.com/capitalistspz/HornetRebalance/issues).
 
 ### Translation
 
 Help with translations is especially desirable (I only know English).
-Translation files can be found [in this directory](./dist/dynamic_languages). To add your language, create a `<language code>.json` and submit a pull request [here](https://github.com/capitalistspz/HornetRebalance/pulls) .
+Translation files can be found [in this directory](https://github.com/capitalistspz/HornetRebalance/tree/master/dist/dynamic_languages). To add your language, create a `<language code>.json` and [submit a pull request](https://github.com/capitalistspz/HornetRebalance/pulls).
 
 | Language            | Language Code |
 |---------------------|---------------|
