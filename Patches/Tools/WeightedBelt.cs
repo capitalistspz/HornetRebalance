@@ -9,7 +9,7 @@ namespace Rebalance.Patches.tools;
 [Configurable(nameof(ConfigHandler))]
 public static class WeightedBelt
 {
-    private static ConfigEntry<int> _recoilAmount;
+    private static ConfigEntry<int> _recoilAmount = null!;
 
     public static void ConfigHandler(ConfigFile config)
     {

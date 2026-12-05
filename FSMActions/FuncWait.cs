@@ -6,7 +6,7 @@ namespace Rebalance.FSMActions;
 
 public class FuncWait : FsmStateAction
 {
-    [RequiredField] public Func<float> determiner;
+    [RequiredField] public Func<float> determiner = null!;
 
     [HutongGames.PlayMaker.Tooltip("Event to send after the specified time.")]
     public FsmEvent? finishEvent;

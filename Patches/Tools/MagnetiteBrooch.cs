@@ -9,8 +9,8 @@ namespace Rebalance.Patches.tools;
 [Configurable(nameof(ConfigHandler))]
 public static class MagnetiteBrooch
 {
-    private static ConfigEntry<bool> _attractShards;
-    private static ConfigEntry<bool> _collectOnRoomExit;
+    private static ConfigEntry<bool> _attractShards = null!;
+    private static ConfigEntry<bool> _collectOnRoomExit = null!;
 
     public static void ConfigHandler(ConfigFile config)
     {
