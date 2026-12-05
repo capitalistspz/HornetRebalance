@@ -9,24 +9,24 @@ crest rebalancing.
 
 ## Install
 
-### Simple way
+### The Simple Way
 
 1. Select a profile in your mod loader e.g. [Cogfly](https://github.com/Nix-main/Cogfly)
    or [r2modman](https://github.com/ebkr/r2modmanPlus)
 2. Search for this mod and click install
 
-### Manual
+### Manually
 
 0. Download the mod
 
-### Cogfly
+#### Cogfly
 
 1. Select `Profiles`
 2. Select a profile
 3. Click `Import Manually`
 4. Select `capitalists-Rebalance-<version>.zip`
 
-### r2modman
+#### r2modman
 
 1. Select `Hollow Knight: Silksong`
 2. Select a profile
