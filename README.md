@@ -34,22 +34,17 @@ crest rebalancing.
 4. Click `Import local mod`
 5. Select `capitalists-Rebalance-<version>.zip`
 
-## Build
-
-```bash
-dotnet build
-```
-
 ## Contribution
 
 Contributions and forks are welcome as long as they comply with the [license](./LICENSE).
 
+### Bug Reports
+Bugs can be reported [here](https://github.com/capitalistspz/HornetRebalance/issues).
+
 ### Translation
 
 Help with translations is especially desirable (I only know English).
-Translation files can be found [in this directory](./dist/dynamic_languages).
-
-To add translations for your language, create a `<language code>.json`.
+Translation files can be found [in this directory](./dist/dynamic_languages). To add your language, create a `<language code>.json` and submit a pull request [here](https://github.com/capitalistspz/HornetRebalance/pulls) .
 
 | Language            | Language Code |
 |---------------------|---------------|
