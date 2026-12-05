@@ -8,28 +8,27 @@ using Silksong.FsmUtil;
 
 namespace Rebalance.Patches.tools;
 
-
 [Configurable(nameof(ConfigHandler))]
 public static class InjectorBand
 {
     private static ConfigEntry<float> _bindTimeMultiplier = null!;
     private static ConfigEntry<bool> _applyToQuickCraft = null!;
+
     public static void ConfigHandler(ConfigFile config)
     {
         _bindTimeMultiplier = config.Bind(
-            "Injector Band", 
-            "Bind Time Multiplier", 
+            "Injector Band",
+            "Bind Time Multiplier",
             0.5f,
             new ConfigDescription("", new AcceptableValueRange<float>(0.01f, 2f))
-            );
+        );
         _applyToQuickCraft = config.Bind(
-            "Injector Band", 
-            "Apply to Quick Craft", 
+            "Injector Band",
+            "Apply to Quick Craft",
             true,
             "Affect Architect's quick craft ability. " +
             "Change requires reload"
-            );
-
+        );
     }
 
     [FsmMutator("Hero_Hornet(Clone)", "Bind")]
@@ -38,14 +37,11 @@ public static class InjectorBand
         const string rbMulVarName = "Rebalance - QB Mult";
         const string rbClipVarName = "Rebalance - QC Clip";
         const string rbRateVarName = "Rebalance - QC Rate";
-        
+
         var quickBindState = fsm.MustGetState("Quick Bind?");
         var qbMulVar = fsm.AddFloatVariable(rbMulVarName);
-        
-        quickBindState.InsertMethod(0, () =>
-        {
-            qbMulVar.Value = _bindTimeMultiplier.Value;
-        });
+
+        quickBindState.InsertMethod(0, () => { qbMulVar.Value = _bindTimeMultiplier.Value; });
 
         var success = quickBindState.MutateFirstActionOfType<FloatMultiply>(action =>
         {
@@ -78,12 +74,9 @@ public static class InjectorBand
             trueString = "Quick Craft Ground",
             falseString = "Quick Craft Air"
         });
-        
-        quickCraftStartQuickState.AddMethod(_ =>
-        {
-            rateVar.Value = 1.0f / _bindTimeMultiplier.Value;
-        });
-        
+
+        quickCraftStartQuickState.AddMethod(_ => { rateVar.Value = 1.0f / _bindTimeMultiplier.Value; });
+
         quickCraftStartQuickState.AddAction(new Tk2dPlayAnimationWithEventsAtRate
         {
             gameObject = new FsmOwnerDefault(),

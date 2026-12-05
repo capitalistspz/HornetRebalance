@@ -15,7 +15,7 @@ public static class AscendantsGrip
     public static void ConfigHandler(ConfigFile config)
     {
         _attackRangeMult = config.Bind("Ascendants Grip", "Attack Range Multiplier", 1.3f);
-    } 
+    }
 
     [HarmonyPatch(typeof(NailAttackBase), nameof(NailAttackBase.OnSlashStarting))]
     [HarmonyPostfix]

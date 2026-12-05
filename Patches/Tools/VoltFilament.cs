@@ -20,7 +20,7 @@ public static class VoltFilament
                 Gameplay._instance.zapDamageMult = _damageMultiplier.Value;
         };
     }
-    
+
 
     [HarmonyPostfix]
     [HarmonyPatch(typeof(Gameplay), nameof(Gameplay.Awake))]

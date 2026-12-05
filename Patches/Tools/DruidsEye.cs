@@ -26,14 +26,14 @@ public static class DruidsEye
             true);
         _druidsEyeGetOnKill.SettingChanged += (_, _) =>
             DynamicLanguageHandler.UseCustomString("MOSSCREEP_TOOL_1_DESC", _druidsEyeGetOnKill.Value);
-        
+
         _druidsEyePips = config.Bind(
             "Druids Eye",
-            "Pip Count", 
+            "Pip Count",
             3,
             "Number of green pips received on each activation"
-            );
-        
+        );
+
         _druidsEyesGetOnKill = config.Bind(
             "Druids Eyes",
             "Trigger on Kill",
@@ -41,10 +41,10 @@ public static class DruidsEye
         );
         _druidsEyesGetOnKill.SettingChanged += (_, _) =>
             DynamicLanguageHandler.UseCustomString("MOSSCREEP_TOOL_2_DESC", _druidsEyesGetOnKill.Value);
-        
+
         _druidsEyesPips = config.Bind(
             "Druids Eyes",
-            "Pip Count", 
+            "Pip Count",
             4,
             "Number of green pips received on each activation"
         );

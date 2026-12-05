@@ -18,13 +18,12 @@ public static class MemoryCrystal
 
     public static void ConfigHandler(ConfigFile config)
     {
-        
         _damageMultiplier = config.Bind(
             "Memory Crystal",
-            "Damage Multiplier", 
+            "Damage Multiplier",
             50.0f / 34.0f,
             "Damage multiplier added to vanilla damage"
-            );
+        );
         _spawnOnChargeAttack = config.Bind(
             "Memory Crystal",
             "Spawn on Charge Attack",

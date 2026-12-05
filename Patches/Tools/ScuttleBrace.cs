@@ -1,7 +1,6 @@
 using BepInEx.Configuration;
 using HarmonyLib;
 using HutongGames.PlayMaker.Actions;
-using Rebalance.FSMActions;
 using Rebalance.HookUtils;
 using Silksong.FsmUtil;
 
@@ -20,7 +19,7 @@ public static class ScuttleBrace
             "Change requires reload");
         _invincibilityDuration = config.Bind("Scuttle Brace", "Invincibility Duration", 0.4f);
     }
-    
+
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void MakeInvulnerable(HeroController __instance)

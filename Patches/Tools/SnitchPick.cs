@@ -25,6 +25,7 @@ public static class SnitchPick
             1.0f,
             "Amount of damage dealt by snitch pick Clawline hit, as a multiple of nail damage");
     }
+
     [HarmonyPatch(typeof(HealthManager), nameof(HealthManager.StealCurrency))]
     [HarmonyPrefix]
     private static void StoreInitialRosaries(HealthManager __instance, out InitialRosaries __state)

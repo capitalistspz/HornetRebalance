@@ -15,21 +15,19 @@ namespace Rebalance.Patches.tools;
 [Configurable(nameof(ConfigHandler))]
 public static class PollipPouch
 {
+    private const string LifebloodVenomNailName = "Lifeblood Venom Nail";
     private static ConfigEntry<bool> _flintslateSynergy = null!;
     private static ConfigEntry<bool> _plasmiumPhialSynergy = null!;
+    private static NailImbuementConfig? LifebloodVenomImbuement { get; set; }
+    private static NailImbuementConfig? FlintslateVenomImbuement { get; set; }
 
     public static void ConfigHandler(ConfigFile config)
     {
-        _flintslateSynergy = config.Bind("Pollip Pouch", "Custom Flintslate Synergy", true, 
+        _flintslateSynergy = config.Bind("Pollip Pouch", "Custom Flintslate Synergy", true,
             "Venom Flintslate does the same amount of damage as regular Flintslate. Change requires reload.");
         _plasmiumPhialSynergy = config.Bind("Pollip Pouch", "Custom Plasium Phial Synergy", true,
             "Venom masks no longer expire on a timer, needle attacks while having purple masks inflict venom. Change requires reload");
     }
-    
-    
-    private const string LifebloodVenomNailName = "Lifeblood Venom Nail";
-    private static NailImbuementConfig? LifebloodVenomImbuement { get; set; }
-    private static NailImbuementConfig? FlintslateVenomImbuement { get; set; }
 
     private static void SetLifebloodVenomImbuement()
     {
@@ -91,13 +89,13 @@ public static class PollipPouch
                 LifebloodVenomImbuement.Duration = float.MaxValue;
                 LifebloodVenomImbuement.name = LifebloodVenomNailName;
             }
-            
+
             if (_flintslateSynergy.Value)
             {
                 config.NailDamageMultiplier = Effects.FireNail.NailDamageMultiplier;
                 FlintslateVenomImbuement = config;
             }
-            
+
             RebalancePlugin.Logger.LogInfo("Applied venom damage change");
             return;
         }
@@ -108,7 +106,7 @@ public static class PollipPouch
     {
         if (!_plasmiumPhialSynergy.Value)
             return;
-        
+
         #region "State getting"
 
         var startingIdleState = fsm.MustGetState("Starting Idle?");

@@ -20,29 +20,29 @@ public static class ClawMirror
 
     public static void ConfigHandler(ConfigFile config)
     {
-        _clawMirrorDamageScale = 
-            config.Bind("Claw Mirror", 
-            "Damage Multiplier", 
-            50.0f / 37.0f, 
-            "Damage multiplier added to vanilla damage"
+        _clawMirrorDamageScale =
+            config.Bind("Claw Mirror",
+                "Damage Multiplier",
+                50.0f / 37.0f,
+                "Damage multiplier added to vanilla damage"
             );
 
         _clawMirrorDoOnCraftBind = config.Bind(
             "Claw Mirror",
-                "Trigger on Craft Bind",
-                true,
+            "Trigger on Craft Bind",
+            true,
             "Trigger by Architect's quick craft ability. " +
             "Change requires reload"
-            );
+        );
 
-        
+
         _clawMirrorsDamageScale = config.Bind(
-            "Claw Mirrors", 
-            "Damage Multiplier", 
+            "Claw Mirrors",
+            "Damage Multiplier",
             59.0f / 51.0f,
             "Damage multiplier added to vanilla damage"
-            );
-        
+        );
+
         _clawMirrorsDoOnCraftBind = config.Bind(
             "Claw Mirrors",
             "Trigger on Craft Bind",
@@ -51,7 +51,7 @@ public static class ClawMirror
             "Change requires reload"
         );
     }
-    
+
     [FsmMutator("Hero_Hornet(Clone)", "Bind")]
     public static void SupportCraftBind(Fsm fsm)
     {
@@ -59,7 +59,7 @@ public static class ClawMirror
         // Quick Craft Burst -> End Bind
         // Modified
         // Quick Craft Burst -> Quick Craft Dazzle? -> End Bind
-        
+
         var dazzleState = fsm.MustGetState("Dazzle?");
 
         GameObject dazzleFlash = null!;
@@ -80,10 +80,10 @@ public static class ClawMirror
 
         if (dazzleFlash == null || dazzleFlashUpgraded == null)
             throw new InvalidOperationException("Couldn't find dazzle flash objects");
-        
+
         var quickCraftBurstState = fsm.MustGetState("Quick Craft Burst");
         var endBindState = fsm.MustGetState("End Bind");
-        
+
         var quickCraftDazzleState = fsm.AddState("Rebalance - Quick Craft Dazzle?");
         quickCraftDazzleState.AddTransition(FsmEvent.Finished.Name, endBindState.name);
         quickCraftBurstState.ChangeTransition(FsmEvent.Finished.Name, quickCraftDazzleState.Name);
@@ -91,8 +91,8 @@ public static class ClawMirror
         var spawnObject = fsm.AddGameObjectVariable("Rebalance - Quick Craft Dazzle Flash");
         quickCraftDazzleState.AddMethod(() =>
         {
-            if (_clawMirrorDoOnCraftBind.Value && 
-                ToolItemManager.GetToolByName("Dazzle Bind").IsEquipped) 
+            if (_clawMirrorDoOnCraftBind.Value &&
+                ToolItemManager.GetToolByName("Dazzle Bind").IsEquipped)
                 spawnObject.Value = dazzleFlash;
             else if (_clawMirrorsDoOnCraftBind.Value &&
                      ToolItemManager.GetToolByName("Dazzle Bind Upgraded").IsEquipped)

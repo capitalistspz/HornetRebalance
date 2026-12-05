@@ -20,7 +20,7 @@ public static class Weavelight
                 Gameplay._instance.whiteRingSilkRegenTimeMultiplier = _regenMult.Value;
         };
     }
-    
+
     [HarmonyPatch(typeof(Gameplay), nameof(Gameplay.Awake))]
     [HarmonyPostfix]
     private static void IncreaseRegenSpeed(Gameplay __instance)

@@ -13,11 +13,6 @@ public static class ShardPendant
 {
     private static ConfigEntry<int> _bossShardDropCount = null!;
 
-    public static void ConfigHandler(ConfigFile config)
-    {
-        _bossShardDropCount = config.Bind("Shard Pendant", "Boss Shard Drop Count", 100);
-    }
-    
     // Names of objects that contain `HealthManager`s
     private static readonly string[] BossObjectNames =
     [
@@ -69,6 +64,11 @@ public static class ShardPendant
 
         // Memory Bosses (Memory enemies can't drop anything anyway)
     ];
+
+    public static void ConfigHandler(ConfigFile config)
+    {
+        _bossShardDropCount = config.Bind("Shard Pendant", "Boss Shard Drop Count", 100);
+    }
 
     [HarmonyPatch(typeof(HealthManager), nameof(HealthManager.Die), typeof(float?), typeof(AttackTypes),
         typeof(NailElements), typeof(GameObject), typeof(bool), typeof(float), typeof(bool), typeof(bool))]

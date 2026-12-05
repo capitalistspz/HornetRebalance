@@ -2,7 +2,6 @@ using BepInEx.Configuration;
 using GlobalSettings;
 using HarmonyLib;
 using Rebalance.HookUtils;
-using Rebalance.Lang;
 
 namespace Rebalance.Patches.tools;
 
@@ -17,7 +16,7 @@ public static class EggOfFlealia
     {
         _flealiaSilkCost = config.Bind(
             "Egg of Flealia",
-            "Silk Cost", 
+            "Silk Cost",
             3,
             "Vanilla is 4");
     }

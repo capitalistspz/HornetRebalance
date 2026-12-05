@@ -9,7 +9,6 @@ namespace Rebalance.Patches.tools;
 [Configurable(nameof(ConfigHandler))]
 public static class PinBadge
 {
-
     private static ConfigEntry<float> _chargeTime = null!;
     private static ConfigEntry<float> _damageMultiplier = null!;
 
@@ -19,9 +18,9 @@ public static class PinBadge
         const float damageMultiplier = 1.15f;
 
         _chargeTime = configFile.Bind(
-            "Pin Badge", 
-            "Needle Strike Charge Time", 
-            chargeTime, 
+            "Pin Badge",
+            "Needle Strike Charge Time",
+            chargeTime,
             "Vanilla is 0.75");
         _chargeTime.SettingChanged += (_, _) =>
         {
@@ -29,13 +28,14 @@ public static class PinBadge
             if (hero)
                 hero.NAIL_CHARGE_TIME_QUICK = _chargeTime.Value;
         };
-        
+
         _damageMultiplier = configFile.Bind(
-            "Pin Badge", 
+            "Pin Badge",
             "Damage Multiplier",
-            damageMultiplier, 
+            damageMultiplier,
             "Damage multiplier applied on top of regular damage");
-        _damageMultiplier.SettingChanged += (_, _) => DynamicLanguageHandler.UseCustomString("PINSTRESS_DESC", _damageMultiplier.Value > 1);
+        _damageMultiplier.SettingChanged += (_, _) =>
+            DynamicLanguageHandler.UseCustomString("PINSTRESS_DESC", _damageMultiplier.Value > 1);
     }
 
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]

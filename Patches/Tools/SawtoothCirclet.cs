@@ -18,7 +18,7 @@ public static class SawtoothCirclet
     {
         _stopTriggeringBouncePods = config.Bind("Sawtooth Circlet", "Stop Triggering Bounce Pods", true);
     }
-    
+
     [HarmonyPatch(typeof(BouncePod), nameof(BouncePod.Hit))]
     [HarmonyPrefix]
     private static void StopTriggeringBouncePods(BouncePod __instance, HitInstance damageInstance,

@@ -15,7 +15,7 @@ public static class LongClaw
     {
         var usingRebalancedCrests = Chainloader.PluginInfos.ContainsKey("com.thenordicone.rebalancedcrests");
         _needleStrikeApplicabilityFix = config.Bind(
-            "Long Claw", 
+            "Long Claw",
             "Needle Strike Applicability Fix",
             !usingRebalancedCrests,
             "Makes long claw affect needle strikes. " +

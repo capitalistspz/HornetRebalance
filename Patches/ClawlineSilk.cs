@@ -21,13 +21,14 @@ public static class ClawlineSilk
             true,
             "Change requires reload");
     }
+
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void RemoveSilkCostAndCheck(HeroController __instance)
     {
         if (!_removeSilkCost.Value)
             return;
-        
+
         var fsm = __instance.harpoonDashFSM;
         if (fsm == null)
         {

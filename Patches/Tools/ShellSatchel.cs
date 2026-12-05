@@ -16,8 +16,8 @@ public static class ShellSatchel
     {
         _toolReplenishmentPeriod = config.Bind("Shell Satchel", "Regain Frequency", 4,
             "Number of tools used before one is regained. Set to 0 to disable");
-        
-        _toolIncrease = config.Bind("Shell Satchel", "Additional Tools Multiplier", 0, 
+
+        _toolIncrease = config.Bind("Shell Satchel", "Additional Tools Multiplier", 0,
             "Multiplier (applied to base tool count) for extra tools. Vanilla is 0.25");
         _toolIncrease.SettingChanged += (_, _) =>
         {
@@ -25,7 +25,7 @@ public static class ShellSatchel
                 Gameplay._instance.shellSatchelToolIncrease = _toolIncrease.Value;
         };
     }
-    
+
 
     [HarmonyPatch(typeof(Gameplay), nameof(Gameplay.Awake))]
     [HarmonyPostfix]

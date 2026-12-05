@@ -18,9 +18,9 @@ public static class Multibinder
     {
         const float bindTime = (1.37f * 1.15f - 0.3f) / 2;
         _bindTime = config.Bind(
-            "Multibinder", 
-            "Bind Time", 
-            bindTime, 
+            "Multibinder",
+            "Bind Time",
+            bindTime,
             "Time taken to bind. Vanilla value is 0.8");
     }
 

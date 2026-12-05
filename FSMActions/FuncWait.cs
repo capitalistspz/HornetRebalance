@@ -19,7 +19,7 @@ public class FuncWait : FsmStateAction
     private float targetTime;
 
     private float timer;
-    
+
 
     public override void Reset()
     {

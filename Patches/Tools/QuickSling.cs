@@ -22,6 +22,12 @@ public static class QuickSling
     private static ConfigEntry<bool> _consumeDupedTool = null!;
     private static ConfigEntry<float> _dupedToolDamageMultiplier = null!;
 
+    private static readonly HashSet<string> DefaultUnaffectedToolNames =
+    [
+        "WebShot Forge", "WebShot Architect", "WebShot Weaver",
+        "Flea Brew", "Lifeblood Syringe", "Silk Snare"
+    ];
+
     public static void ConfigHandler(ConfigFile config)
     {
         _useTimeMultiplier = config.Bind("Quick Sling", "Use Time Multiplier", 0.5f,
@@ -32,16 +38,10 @@ public static class QuickSling
         };
 
         _consumeDupedTool = config.Bind("Quick Sling", "Consumed Duplicate Tool", false);
-        
+
         _dupedToolDamageMultiplier = config.Bind("Quick Sling", "Duplicated Tool Damage Multiplier", 0.7f,
             "Affects damage dealt by duplicate tools");
     }
-    
-    private static readonly HashSet<string> DefaultUnaffectedToolNames =
-    [
-        "WebShot Forge", "WebShot Architect", "WebShot Weaver",
-        "Flea Brew", "Lifeblood Syringe", "Silk Snare"
-    ];
 
     private static void DidUseAttackToolAlt(HeroController instance, ToolItemsData.Data data, bool isAutoThrow)
     {
@@ -96,7 +96,7 @@ public static class QuickSling
         var shootState = fsm.MustGetState("Shoot Loop");
         var webshotAFireState = fsm.MustGetState("WebShot A Fire");
         var cooldownState = fsm.MustGetState("Cooldown");
-        
+
         // Rosary Cannon
         shootState.ReplaceFirstActionOfType<Wait>(new FuncWait
         {
@@ -139,9 +139,9 @@ public static class QuickSling
                     if (Gameplay.QuickSlingTool.IsEquipped && tool != null &&
                         DefaultUnaffectedToolNames.Contains(tool.name))
                         cooldown *= _useTimeMultiplier.Value;
-                    
+
                     hero.SetToolCooldown(cooldown);
-                },
+                }
             });
     }
 }

@@ -1,6 +1,5 @@
 using BepInEx.Configuration;
 using HarmonyLib;
-using Rebalance.FSMActions;
 using Rebalance.HookUtils;
 using Rebalance.Lang;
 using Silksong.FsmUtil;
@@ -22,7 +21,7 @@ public static class WardingBell
             DynamicLanguageHandler.UseCustomString("BELL_BIND_DESC", _silkRefundAmount.Value > 0);
         };
     }
-    
+
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void RefundSilkOnBurst(HeroController __instance)

@@ -10,11 +10,13 @@ namespace Rebalance.Patches.tools;
 public static class SpoolExtender
 {
     private static ConfigEntry<bool> _bumpAddedSilk = null!;
+
     public static void ConfigHandler(ConfigFile config)
     {
         _bumpAddedSilk = config.Bind("Spool Extender", "Bump Added Silk", true,
             "Fill entire extended spool when any amount of silk enters it");
     }
+
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.AddSilk),
         typeof(int), typeof(bool), typeof(SilkSpool.SilkAddSource), typeof(bool))]
     [HarmonyPrefix]

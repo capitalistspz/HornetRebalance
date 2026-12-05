@@ -1,10 +1,7 @@
-using System.ComponentModel;
 using BepInEx.Configuration;
 using GlobalSettings;
 using HarmonyLib;
 using Rebalance.HookUtils;
-using Rebalance.Lang;
-using TeamCherry.Localization;
 
 namespace Rebalance.Patches.tools;
 
@@ -26,14 +23,14 @@ public static class DeadBugsPurse
     {
         _retainedPercent = config.Bind(
             "Dead Bugs Purse",
-            "Percentage Retained", 
+            "Percentage Retained",
             100f,
             new ConfigDescription(
-                "Percentage of rosaries retained upon death. Vanilla is 50", 
+                "Percentage of rosaries retained upon death. Vanilla is 50",
                 new AcceptableValueRange<float>(0f, 100f)
-                )
-            );
-        
+            )
+        );
+
         // For immediate change
         _retainedPercent.SettingChanged += (_, _) => { SetRetainedPercentage(); };
     }

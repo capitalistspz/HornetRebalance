@@ -21,7 +21,7 @@ public partial class RebalancePlugin : BaseUnityPlugin
     internal new static ManualLogSource Logger = null!;
     internal static string Directory;
     private Harmony? _harmony;
-    
+
     private void Awake()
     {
         Directory = Path.GetDirectoryName(Info.Location)!;
@@ -33,15 +33,16 @@ public partial class RebalancePlugin : BaseUnityPlugin
         HookAttributeRegistry.RegisterMethodAttribute<FsmMutatorAttribute>(FsmMutatorPatch.HandleAttribute);
         HookAttributeRegistry.RegisterTypeAttribute<ConfigurableAttribute>((type, attr) =>
         {
-            
             var methodName = (attr as ConfigurableAttribute)!.HandlerMethodName;
             var handler = type.GetMethod(methodName);
-            if (handler == null || !handler.IsStatic || handler.GetParameters().FirstOrDefault()?.ParameterType != typeof(ConfigFile))
+            if (handler == null || !handler.IsStatic ||
+                handler.GetParameters().FirstOrDefault()?.ParameterType != typeof(ConfigFile))
             {
                 Logger.LogError($"Couldn't find config handler for {type.FullName}. " +
                                 $"Expected signature is 'public static void {methodName}(ConfigFile)'");
                 return;
             }
+
             try
             {
                 handler.Invoke(null, [Config]);

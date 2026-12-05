@@ -17,9 +17,10 @@ public static class SilkspeedAnklets
     public static void ConfigHandler(ConfigFile config)
     {
         _removeSilkCost = config.Bind("Silkspeed Anklets", "Remove Silk Cost", true, "Change requires reload");
-        _removeSilkCost.SettingChanged += (_, _) => DynamicLanguageHandler.UseCustomString("SPRINTMASTER_DESC", _removeSilkCost.Value);
+        _removeSilkCost.SettingChanged += (_, _) =>
+            DynamicLanguageHandler.UseCustomString("SPRINTMASTER_DESC", _removeSilkCost.Value);
     }
-    
+
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void RemoveSilkCost(HeroController __instance)
