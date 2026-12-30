@@ -12,7 +12,7 @@ public static class AscendantsGrip
 {
     private static ConfigEntry<float> _attackRangeMult = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _attackRangeMult = config.Bind("Ascendants Grip", "Attack Range Multiplier", 1.3f);
     }

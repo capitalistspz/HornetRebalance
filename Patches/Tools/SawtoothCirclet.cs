@@ -14,7 +14,7 @@ public static class SawtoothCirclet
 {
     private static ConfigEntry<bool> _stopTriggeringBouncePods = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _stopTriggeringBouncePods = config.Bind("Sawtooth Circlet", "Stop Triggering Bounce Pods", true);
     }

@@ -33,7 +33,7 @@ public static class ThiefsMark
         gameplay.thiefCharmGeoLossCap = new MinMaxInt(_lossCapMin.Value, _lossCapMax.Value);
     }
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         const float dropMultiplier = 35.0f / 30.0f;
 

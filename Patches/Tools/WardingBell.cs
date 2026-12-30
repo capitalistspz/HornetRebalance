@@ -13,7 +13,7 @@ public static class WardingBell
 {
     private static ConfigEntry<int> _silkRefundAmount = null!;
 
-    public static void ConfigHandler(ConfigFile configFile)
+    public static void ConfigHandler(ConfigWrapper configFile)
     {
         _silkRefundAmount = configFile.Bind("Warding Bell", "Silk Refunded on Interrupt", 6);
         _silkRefundAmount.SettingChanged += (_, _) =>

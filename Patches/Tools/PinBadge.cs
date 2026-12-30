@@ -12,7 +12,7 @@ public static class PinBadge
     private static ConfigEntry<float> _chargeTime = null!;
     private static ConfigEntry<float> _damageMultiplier = null!;
 
-    public static void ConfigHandler(ConfigFile configFile)
+    public static void ConfigHandler(ConfigWrapper configFile)
     {
         const float chargeTime = 0.75f;
         const float damageMultiplier = 1.15f;

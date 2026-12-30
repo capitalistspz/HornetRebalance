@@ -65,7 +65,7 @@ public static class ShardPendant
         // Memory Bosses (Memory enemies can't drop anything anyway)
     ];
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _bossShardDropCount = config.Bind("Shard Pendant", "Boss Shard Drop Count", 100);
     }

@@ -11,7 +11,7 @@ public static class MagmaBell
 {
     private static ConfigEntry<ToolItemType> _toolType = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _toolType = config.Bind("Magma Bell", "Tool Type", ToolItemType.Yellow);
         _toolType.SettingChanged += (_, _) => Gameplay._instance.lavaBellTool.type = _toolType.Value;

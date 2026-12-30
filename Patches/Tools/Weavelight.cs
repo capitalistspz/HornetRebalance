@@ -11,7 +11,7 @@ public static class Weavelight
 {
     private static ConfigEntry<float> _regenMult = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _regenMult = config.Bind("Weavelight", "Regeneration Time Multiplier", 0.5f);
         _regenMult.SettingChanged += (_, _) =>

@@ -13,7 +13,7 @@ public static class ClawlineSilk
 {
     private static ConfigEntry<bool> _removeSilkCost = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _removeSilkCost = config.Bind(
             "Clawline",

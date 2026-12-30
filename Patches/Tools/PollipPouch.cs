@@ -16,12 +16,15 @@ namespace Rebalance.Patches.tools;
 public static class PollipPouch
 {
     private const string LifebloodVenomNailName = "Lifeblood Venom Nail";
+
+    // Arbitrary number, very unlikely to collide
+    private const NailElements LifebloodVenomNailElement = (NailElements)(-918392435);
     private static ConfigEntry<bool> _flintslateSynergy = null!;
     private static ConfigEntry<bool> _plasmiumPhialSynergy = null!;
     private static NailImbuementConfig? LifebloodVenomImbuement { get; set; }
     private static NailImbuementConfig? FlintslateVenomImbuement { get; set; }
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _flintslateSynergy = config.Bind("Pollip Pouch", "Custom Flintslate Synergy", true,
             "Venom Flintslate does the same amount of damage as regular Flintslate. Change requires reload.");
@@ -33,45 +36,29 @@ public static class PollipPouch
     {
         var imbuement = HeroController.instance.NailImbuement;
         // Don't want to replace venom Flint Slate effect
-        if (LifebloodVenomImbuement == null || imbuement.currentImbuement == FlintslateVenomImbuement ||
-            imbuement.currentImbuement == LifebloodVenomImbuement)
+        var element = imbuement.GetCurrentElement(false);
+        var oldConfig = imbuement.GetConfig(element);
+        if (LifebloodVenomImbuement == null || oldConfig == FlintslateVenomImbuement ||
+            oldConfig == LifebloodVenomImbuement)
             return;
 
-        // Basically HeroImbuement.SetElement
-        if (imbuement.CurrentElement == NailElements.Fire)
-            EventRegister.SendEvent(EventRegisterEvents.FlintSlateExpire);
-
-        imbuement.CurrentElement = NailElements.Poison;
-        if (imbuement.spawnedParticles)
-        {
-            imbuement.spawnedParticles.StopParticleSystems();
-            imbuement.spawnedParticles = null;
-        }
-
-        var oldConfig = imbuement.currentImbuement;
-        imbuement.currentImbuement = LifebloodVenomImbuement;
-        imbuement.imbuementTimeLeft = imbuement.currentImbuement.Duration;
-        imbuement.spriteFlash.flashFocusHeal();
-
-        if (imbuement.currentImbuement != oldConfig ||
-            !imbuement.spriteFlash.IsFlashing(true, imbuement.flashingHandle))
-        {
-            var heroFlashing = imbuement.currentImbuement.HeroFlashing;
-            imbuement.flashingHandle = imbuement.spriteFlash.Flash(heroFlashing.Colour, heroFlashing.Amount,
-                heroFlashing.TimeUp, heroFlashing.StayTime, heroFlashing.TimeDown, 0f, true, 0, 1);
-            if (imbuement.imbuedHeroLightRenderer)
-                imbuement.imbuedHeroLightRenderer.color = imbuement.currentImbuement.ExtraHeroLightColor;
-
-            if (imbuement.imbuedHeroLightGroup)
-                imbuement.imbuedHeroLightGroup.FadeTo(1f, imbuement.imbuedHeroLightFadeInDuration);
-        }
-
-        if (imbuement.currentImbuement.HeroParticles)
-        {
-            imbuement.spawnedParticles = imbuement.currentImbuement.HeroParticles.Spawn(imbuement.transform.position);
-            imbuement.spawnedParticles.PlayParticleSystems();
-        }
+        imbuement.SetElement(LifebloodVenomNailElement);
     }
+
+    [HarmonyPatch(typeof(HeroNailImbuement), nameof(HeroNailImbuement.GetConfig))]
+    [HarmonyPostfix]
+    private static void GetCustomConfig(NailElements element, ref NailImbuementConfig __result)
+    {
+        if (element != LifebloodVenomNailElement)
+            return;
+        if (LifebloodVenomImbuement == null)
+        {
+            RebalancePlugin.Logger.LogError("Venom imbuement config is null");
+            return;
+        }
+        __result = LifebloodVenomImbuement;
+    }
+    
 
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]

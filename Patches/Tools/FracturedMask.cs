@@ -12,7 +12,7 @@ public static class FracturedMask
 {
     private static ConfigEntry<bool> _restoreOnBind = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _restoreOnBind = config.Bind("Fractured Mask", "Restore Upon Bind", true);
     }

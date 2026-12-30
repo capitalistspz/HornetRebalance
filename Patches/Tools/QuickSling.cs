@@ -28,7 +28,7 @@ public static class QuickSling
         "Flea Brew", "Lifeblood Syringe", "Silk Snare"
     ];
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _useTimeMultiplier = config.Bind("Quick Sling", "Use Time Multiplier", 0.5f,
             "For tools that are not duplicated: Affects time it takes to activate the tool or take a shot");

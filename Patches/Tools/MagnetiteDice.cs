@@ -13,7 +13,7 @@ public static class MagnetiteDice
 
     private static int _hitCounter;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _enabled = config.Bind("Magnetite Dice", "Use Hit Count", true,
             "Use player hit counter instead of the default (random chance increased by player hurt)");

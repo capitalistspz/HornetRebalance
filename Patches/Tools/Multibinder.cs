@@ -14,7 +14,7 @@ public static class Multibinder
 {
     private static ConfigEntry<float> _bindTime = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         const float bindTime = (1.37f * 1.15f - 0.3f) / 2;
         _bindTime = config.Bind(

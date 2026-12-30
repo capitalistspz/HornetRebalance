@@ -16,7 +16,7 @@ public static class MemoryCrystal
     private static ConfigEntry<float> _damageMultiplier = null!;
     private static ConfigEntry<bool> _spawnOnChargeAttack = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _damageMultiplier = config.Bind(
             "Memory Crystal",

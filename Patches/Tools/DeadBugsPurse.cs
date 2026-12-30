@@ -19,7 +19,7 @@ public static class DeadBugsPurse
         gameplay.deadPurseHoldPercent = _retainedPercent.Value / 100f;
     }
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _retainedPercent = config.Bind(
             "Dead Bugs Purse",

@@ -12,7 +12,7 @@ public static class MagnetiteBrooch
     private static ConfigEntry<bool> _attractShards = null!;
     private static ConfigEntry<bool> _collectOnRoomExit = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _attractShards = config.Bind("Magnetite Brooch", "Attract Shards", true);
         _attractShards.SettingChanged +=

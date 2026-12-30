@@ -17,7 +17,7 @@ public static class ReserveBind
     private static ConfigEntry<bool> _removeFreezeFrame = null!;
     private static ConfigEntry<bool> _restoreOnFullHealthBind = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _activationSpeed = config.Bind(
             "Reserve Bind",

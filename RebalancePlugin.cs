@@ -22,21 +22,26 @@ public partial class RebalancePlugin : BaseUnityPlugin
     internal static string Directory;
     private Harmony? _harmony;
 
+    private ConfigWrapper _configWrapper = null!;
     private void Awake()
     {
         Directory = Path.GetDirectoryName(Info.Location)!;
         Logger = base.Logger;
         Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
+
+        _configWrapper = new ConfigWrapper(Config);
+        
         Assets.InitAll();
         HookAttributeRegistry.RegisterMethodAttribute<DoDamageEnemiesHookAttribute>(DoDamageEnemiesHookPatch
             .HandleAttribute);
         HookAttributeRegistry.RegisterMethodAttribute<FsmMutatorAttribute>(FsmMutatorPatch.HandleAttribute);
+        
         HookAttributeRegistry.RegisterTypeAttribute<ConfigurableAttribute>((type, attr) =>
         {
             var methodName = (attr as ConfigurableAttribute)!.HandlerMethodName;
             var handler = type.GetMethod(methodName);
             if (handler == null || !handler.IsStatic ||
-                handler.GetParameters().FirstOrDefault()?.ParameterType != typeof(ConfigFile))
+                handler.GetParameters().FirstOrDefault()?.ParameterType != typeof(ConfigWrapper))
             {
                 Logger.LogError($"Couldn't find config handler for {type.FullName}. " +
                                 $"Expected signature is 'public static void {methodName}(ConfigFile)'");
@@ -45,7 +50,7 @@ public partial class RebalancePlugin : BaseUnityPlugin
 
             try
             {
-                handler.Invoke(null, [Config]);
+                handler.Invoke(null, [_configWrapper]);
             }
             catch (Exception e)
             {

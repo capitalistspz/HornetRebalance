@@ -12,7 +12,7 @@ public static class ShellSatchel
     private static ConfigEntry<int> _toolReplenishmentPeriod = null!;
     private static ConfigEntry<int> _toolIncrease = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _toolReplenishmentPeriod = config.Bind("Shell Satchel", "Regain Frequency", 4,
             "Number of tools used before one is regained. Set to 0 to disable");

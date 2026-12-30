@@ -11,7 +11,7 @@ public static class SnitchPick
     private static ConfigEntry<float> _damageMultiplier = null!;
     private static ConfigEntry<bool> _genExtraRosaries = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _genExtraRosaries = config.Bind(
             "Snitch Pick",

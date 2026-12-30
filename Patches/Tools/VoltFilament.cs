@@ -11,7 +11,7 @@ public static class VoltFilament
 {
     private static ConfigEntry<float> _damageMultiplier = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _damageMultiplier = config.Bind("Volt Filament", "Damage Multiplier", 1.2f, "Vanilla is 1.25");
         _damageMultiplier.SettingChanged += (_, _) =>

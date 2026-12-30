@@ -13,7 +13,7 @@ public static class ScuttleBrace
     private static ConfigEntry<bool> _applyInvincibility = null!;
     private static ConfigEntry<float> _invincibilityDuration = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _applyInvincibility = config.Bind("Scuttle Brace", "Replace Evasion with Invincibility", true,
             "Change requires reload");

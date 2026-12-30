@@ -14,7 +14,7 @@ public static class InjectorBand
     private static ConfigEntry<float> _bindTimeMultiplier = null!;
     private static ConfigEntry<bool> _applyToQuickCraft = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _bindTimeMultiplier = config.Bind(
             "Injector Band",

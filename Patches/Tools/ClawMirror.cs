@@ -1,9 +1,8 @@
-using System;
 using BepInEx.Configuration;
 using HutongGames.PlayMaker;
-using HutongGames.PlayMaker.Actions;
 using Rebalance.FsmUtils;
 using Rebalance.HookUtils;
+using Silksong.AssetHelper.ManagedAssets;
 using Silksong.FsmUtil;
 using UnityEngine;
 
@@ -18,7 +17,7 @@ public static class ClawMirror
     private static ConfigEntry<float> _clawMirrorsDamageScale = null!;
     private static ConfigEntry<float> _clawMirrorDamageScale = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _clawMirrorDamageScale =
             config.Bind("Claw Mirror",
@@ -59,51 +58,29 @@ public static class ClawMirror
         // Quick Craft Burst -> End Bind
         // Modified
         // Quick Craft Burst -> Quick Craft Dazzle? -> End Bind
-
-        var dazzleState = fsm.MustGetState("Dazzle?");
-
-        GameObject dazzleFlash = null!;
-        GameObject dazzleFlashUpgraded = null!;
-        foreach (var action in dazzleState.Actions)
-        {
-            if (action is not SetGameObject sgo) continue;
-            switch (sgo.gameObject.Name)
-            {
-                case "Dazzle Flash":
-                    dazzleFlash = sgo.gameObject.Value;
-                    break;
-                case "Dazzle Flash Upgraded":
-                    dazzleFlashUpgraded = sgo.gameObject.Value;
-                    break;
-            }
-        }
-
-        if (dazzleFlash == null || dazzleFlashUpgraded == null)
-            throw new InvalidOperationException("Couldn't find dazzle flash objects");
-
+        
         var quickCraftBurstState = fsm.MustGetState("Quick Craft Burst");
         var endBindState = fsm.MustGetState("End Bind");
 
         var quickCraftDazzleState = fsm.AddState("Rebalance - Quick Craft Dazzle?");
         quickCraftDazzleState.AddTransition(FsmEvent.Finished.Name, endBindState.name);
         quickCraftBurstState.ChangeTransition(FsmEvent.Finished.Name, quickCraftDazzleState.Name);
-
-        var spawnObject = fsm.AddGameObjectVariable("Rebalance - Quick Craft Dazzle Flash");
+        
         quickCraftDazzleState.AddMethod(() =>
         {
+            ManagedAsset<GameObject>? obj = null;
             if (_clawMirrorDoOnCraftBind.Value &&
                 ToolItemManager.GetToolByName("Dazzle Bind").IsEquipped)
-                spawnObject.Value = dazzleFlash;
+                obj = Assets.HeroDazzleFlash;
             else if (_clawMirrorsDoOnCraftBind.Value &&
                      ToolItemManager.GetToolByName("Dazzle Bind Upgraded").IsEquipped)
-                spawnObject.Value = dazzleFlashUpgraded;
+                obj = Assets.HeroDazzleFlashUpgraded;
             else
-                spawnObject.Value = null;
-        });
-        quickCraftDazzleState.AddAction(new SpawnObjectFromGlobalPool
-        {
-            gameObject = spawnObject,
-            spawnPoint = fsm.Owner.gameObject
+                return;
+
+            var flashObj = obj.InstantiateAsset();
+            var pos = HeroController._instance.transform.position;
+            flashObj.transform.SetPosition2D(pos.x, pos.y);
         });
     }
 

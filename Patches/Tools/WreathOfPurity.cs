@@ -23,7 +23,7 @@ public static class WreathOfPurity
         gameplay.maggotCharmEnterWaterAddTime = _timePerEntry.Value;
     }
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _toolType = config.Bind("Wreath of Purity", "Tool Type", ToolItemType.Yellow);
         _toolType.SettingChanged += (_, _) => UpdateValues();

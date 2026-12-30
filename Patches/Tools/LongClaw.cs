@@ -11,7 +11,7 @@ public static class LongClaw
 {
     private static ConfigEntry<bool> _needleStrikeApplicabilityFix = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         var usingRebalancedCrests = Chainloader.PluginInfos.ContainsKey("com.thenordicone.rebalancedcrests");
         _needleStrikeApplicabilityFix = config.Bind(

@@ -14,7 +14,7 @@ public static class SilkspeedAnklets
 {
     private static ConfigEntry<bool> _removeSilkCost = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _removeSilkCost = config.Bind("Silkspeed Anklets", "Remove Silk Cost", true, "Change requires reload");
         _removeSilkCost.SettingChanged += (_, _) =>

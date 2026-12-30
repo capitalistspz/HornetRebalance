@@ -12,7 +12,7 @@ public static class EggOfFlealia
     private const int RegularSilkCost = 4;
     private static ConfigEntry<int> _flealiaSilkCost = null!;
 
-    public static void ConfigHandler(ConfigFile config)
+    public static void ConfigHandler(ConfigWrapper config)
     {
         _flealiaSilkCost = config.Bind(
             "Egg of Flealia",
