@@ -18,7 +18,7 @@ public static class PollipPouch
     private const string LifebloodVenomNailName = "Lifeblood Venom Nail";
 
     // Arbitrary number, very unlikely to collide
-    private const NailElements LifebloodVenomNailElement = (NailElements)(-918392435);
+    private static NailElements LifebloodVenomNailElement = (NailElements)(0x7FFF_FFFF);
     private static ConfigEntry<bool> _flintslateSynergy = null!;
     private static ConfigEntry<bool> _plasmiumPhialSynergy = null!;
     private static NailImbuementConfig? LifebloodVenomImbuement { get; set; }
@@ -41,30 +41,20 @@ public static class PollipPouch
         if (LifebloodVenomImbuement == null || oldConfig == FlintslateVenomImbuement ||
             oldConfig == LifebloodVenomImbuement)
             return;
-
+        if (imbuement.nailConfigs.Length < (int)LifebloodVenomNailElement)
+        {
+            LifebloodVenomNailElement = (NailElements)imbuement.nailConfigs.Length;
+            imbuement.nailConfigs = imbuement.nailConfigs.AddToArray(LifebloodVenomImbuement);
+        }
         imbuement.SetElement(LifebloodVenomNailElement);
     }
-
-    [HarmonyPatch(typeof(HeroNailImbuement), nameof(HeroNailImbuement.GetConfig))]
-    [HarmonyPostfix]
-    private static void GetCustomConfig(NailElements element, ref NailImbuementConfig __result)
-    {
-        if (element != LifebloodVenomNailElement)
-            return;
-        if (LifebloodVenomImbuement == null)
-        {
-            RebalancePlugin.Logger.LogError("Venom imbuement config is null");
-            return;
-        }
-        __result = LifebloodVenomImbuement;
-    }
     
-
     [HarmonyPatch(typeof(HeroController), nameof(HeroController.Start))]
     [HarmonyPostfix]
     private static void VenomImbuementDamage(HeroController __instance)
     {
-        foreach (var config in __instance.NailImbuement.nailConfigs)
+        var imbuement = __instance.NailImbuement;
+        foreach (var config in imbuement.nailConfigs)
         {
             if (config == null || config.name != "Venom Nail")
                 continue;
