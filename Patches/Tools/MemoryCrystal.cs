@@ -35,7 +35,7 @@ public static class MemoryCrystal
     [DoDamageEnemiesHook]
     public static void AddMultiplier(DamageEnemies damager)
     {
-        if (damager.RepresentingTool.name == "Revenge Crystal")
+        if (damager.RepresentingTool && damager.RepresentingTool.name == "Revenge Crystal")
             damager.tempDamageStack.AddMultiplier(_damageMultiplier.Value);
     }
 
